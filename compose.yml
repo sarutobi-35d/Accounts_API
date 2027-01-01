@@ -1,0 +1,20 @@
+services:
+  local-db:
+    image: postgres:16-alpine
+    container_name: local-db
+    ports:
+      - 5433:5432
+    environment:
+      POSTGRES_PASSWORD: local-db
+  prod-db:
+    image: postgres:16-alpine
+    container_name: prod-db
+    ports:
+      - 5434:5432
+    environment:
+      POSTGRES_PASSWORD: prod-db
+  ihm-db:
+    image: adminer:4.8.1-standalone
+    container_name: ihm-db
+    ports:
+      - 5435:8080
